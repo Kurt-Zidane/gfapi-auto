@@ -14,9 +14,10 @@
 // Be careful not to commit/push anything with the API key/secret to a public repository.
 
 'use strict';
-
+require('dotenv').config();
 const GFAPI_KEY = process.env.GFAPI_KEY;
 const GFAPI_SECRET = process.env.GFAPI_SECRET;
+const GFAPI_OWNER = process.env.GFAPI_OWNER;
 
 // For your own code, use the 'gfapi' library (`npm install 'iJJi/gfapi').
 const GfApi = require('../../index'); // require('gfapi')
@@ -36,7 +37,7 @@ async function main() {
 
     // Put in an owner ID as seen in the URL of a user's Gameflip profile.
     // For example: let owner = 'us-east-1:c62554cb-d881-4ac4-a0ab-7b51022ab87c';
-    let owner = '';
+    let owner = GFAPI_OWNER;
     let profile = await gfapi.profile_get(owner);
     console.log(`==== User's Profile:`);
     console.log(profile);

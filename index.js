@@ -411,9 +411,9 @@ class GfApi {
      * @param owner of the user.
      * @returns listings
      */
-    listing_of(owner) {
+    listing_of(owner, query = {}) {
         query.v2 = true;
-        return this._get(`listing?owner=${owner}`);
+        return this._get(`listing`, { owner, ...query });
     }
 
     /**
